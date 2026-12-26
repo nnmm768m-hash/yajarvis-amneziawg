@@ -1,0 +1,13 @@
+amnezia-bridge
+*.exe
+*.zip
+*.tar.gz
+*.conf
+*.vpn
+*.key
+*.pem
+*.b64
+qa/
+vendor/
+!*.example
+
