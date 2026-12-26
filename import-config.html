@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AmneziaWG Bridge — мастер подключения</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#151618;color:#f2f3f4;--accent:#ffac6c;--panel:#202226;--line:#41454c;--sub:#b7bcc5}
+*{box-sizing:border-box}main{max-width:850px;margin:0 auto;padding:clamp(16px,5vw,44px)}h1{font-size:clamp(25px,5vw,38px);margin:.35em 0}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:.8rem}h2{font-size:1.16rem;margin:0 0 .6rem}p,li{line-height:1.55}p{margin:.65rem 0}.sub,small{color:var(--sub)}section{border:1px solid var(--line);background:var(--panel);border-radius:14px;margin:1rem 0;padding:clamp(14px,3vw,23px)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.65rem 0}.grow{flex:1 1 240px;min-width:0}button,input,textarea{font:inherit}button,.file-button{background:var(--accent);color:#181614;border:1px solid transparent;border-radius:9px;padding:.72rem .92rem;font-weight:650;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}button.secondary,.file-button.secondary{background:transparent;color:#e9edf3;border-color:var(--line)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.file-button:focus-within{outline:3px solid #b4d3ff;outline-offset:3px}input[type=password],input[type=text],textarea{width:100%;border:1px solid var(--line);background:#151618;color:#fff;border-radius:8px;padding:.7rem}textarea{min-height:115px;resize:vertical}.status{border-left:3px solid #93d8b4;padding:.55rem .65rem;background:#182520;overflow-wrap:anywhere}.error{border-color:#ff9893;background:#352022}.file-button{position:relative;overflow:hidden}.file-button input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.hint{font-size:.92rem}.tag{background:#303339;padding:.3rem .56rem;border-radius:6px;font-family:monospace;overflow-wrap:anywhere}details summary{cursor:pointer;color:var(--accent);margin:.8rem 0}footer{border-top:1px solid var(--line);padding-top:1rem}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:470px){button,.file-button{flex-grow:1}.row .grow{flex-basis:100%}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">nnmm768m-hash · БЕЗ СЕТЕВЫХ ЗАПРОСОВ</div>
+<h1>AmneziaWG Bridge</h1>
+<p>Три шага для настройки YaJarvis. Выбери собственный файл <span class="tag">.conf</span>. Мастер подготовит его и создаст отдельный пароль локального прокси.</p>
+<p class="hint sub">Всё выполняется в этой вкладке на твоём устройстве. Нет отправки файлов, аналитики, внешних скриптов или хранения в localStorage. Мастер не подключается к VPN сам.</p>
+<section>
+<h2>1. Импортируй конфигурацию</h2>
+<div class="row"><label class="file-button">Выбрать файл .conf<input id="file" type="file" accept=".conf,text/plain" aria-label="Выбрать конфигурацию AmneziaWG или WireGuard"></label></div>
+<details id="pasteDetails"><summary>Или вставить текст конфигурации</summary><label class="sr-only" for="pasteConfig">Содержимое файла .conf</label><textarea id="pasteConfig" autocomplete="off" spellcheck="false" placeholder="[Interface] …"></textarea><button id="importText" type="button">Подготовить вставленный конфиг</button></details>
+<p class="hint sub">Нужен отдельный конфиг AmneziaWG 3.1 или WireGuard, а не ключ подписки <span class="tag">vpn://</span>. Где скачать — в README репозитория.</p>
+<p id="fileStatus" class="status" role="status" aria-live="polite">Файл пока не выбран.</p>
+<div class="row">
+<label class="sr-only" for="configOutput">Подготовленная конфигурация Base64</label><input class="grow" type="password" id="configOutput" readonly autocomplete="off" spellcheck="false" placeholder="Конфигурация (Base64)">
+<button id="copyConfig" disabled>Копировать конфигурацию</button><button class="secondary" id="showConfig" disabled aria-pressed="false">Показать</button>
+</div>
+<p class="hint">В YaJarvis открой «Плагины → AmneziaWG Bridge», вставь в поле «Конфигурация (вставить из мастера)».</p>
+</section>
+<details><summary>Уже был установлен Bridge и меняется только конфиг?</summary><p class="sub">Если помнишь прежний пароль прокси, введи его в шаге 2 вместо нового, тогда повторно менять ссылку в официальном VPN не потребуется. Если не знаешь его — создай новый и обнови ссылку в обоих плагинах. При смене пароля прежняя SOCKS5-ссылка перестанет работать.</p></details>
+<section>
+<h2>2. Сохрани локальный пароль</h2>
+<p class="hint">Это не пароль Amnezia, Яндекса или ChatGPT. Bridge слушает только 127.0.0.1, но отдельный пароль нужен, чтобы другие программы на колонке не могли без авторизации подключиться к прокси. Создаётся автоматически после импорта; его можно заменить.</p>
+<label for="password">Пароль прокси (16–128 печатных ASCII-символов)</label>
+<div class="row"><input class="grow" type="password" id="password" autocomplete="new-password" spellcheck="false" maxlength="128" placeholder="Случайный отдельный пароль"><button class="secondary" id="showPassword" aria-pressed="false">Показать</button></div>
+<div class="row"><button id="generate">Создать новый пароль</button><button id="copyPassword" disabled>Копировать пароль</button></div>
+<p id="passwordStatus" role="status" class="hint sub">Импортируй конфиг или задай пароль.</p>
+<p class="hint">Вставь пароль в Bridge, включи локальный VPN-мост и нажми «Сохранить».</p>
+</section>
+<section>
+<h2>3. Подключи официальный VPN</h2>
+<p class="hint sub">Источник: локальный SOCKS5 · пользователь jarvis · адрес 127.0.0.1 · порт 25344. Ссылка создаётся из пароля выше; она не подтверждает, что VPN уже работает.</p>
+<label for="proxyOutput">Готовая SOCKS5-ссылка</label>
+<div class="row"><input id="proxyOutput" class="grow" type="password" readonly autocomplete="off" spellcheck="false" placeholder="socks5://jarvis:…@127.0.0.1:25344"><button id="copyUrl" disabled>Копировать SOCKS5</button><button id="showUrl" class="secondary" disabled aria-pressed="false">Показать</button></div>
+<ol class="hint"><li>В официальном плагине VPN открой «Ссылка VPN или прокси», вставь ссылку и сохрани.</li><li>Оставь VPN только для нужных ИИ-сервисов. Яндекс и «Плагины» не включай, если музыка должна идти напрямую.</li><li>Нажми «Проверить». Только успешный результат означает, что подключение работает.</li></ol>
+</section>
+<footer><button class="secondary" id="clear">Очистить эту страницу и буфер обмена</button><p id="copyStatus" role="status" aria-live="polite" class="status">Готово к работе.</p><small>Base64 не является шифрованием. Не публикуй конфиги, пароли или SOCKS5-ссылки. Очистка страницы не удаляет исходный файл и историю буфера обмена; после настройки при необходимости очисти историю вручную. Секреты не следует вставлять в чат или GitHub.</small></footer>
+</main>
+<script>
+'use strict';
+const MAX_BYTES=65536, MAX_ENCODED=64000;
+const interfaceKeys=new Set('privatekey address dns mtu jc jmin jmax s1 s2 s3 s4 h1 h2 h3 h4 i1 i2 i3 i4 i5 headerprotectionkey contentpaddingaddition rekeyaftertime rekeytimeout rejectaftertime keepalivetimeout maxhandshakeattempts randomtrailers disablecookies'.split(' '));
+const peerKeys=new Set('publickey presharedkey endpoint allowedips persistentkeepalive'.split(' '));
+const required=['interface/privatekey','interface/address','interface/dns','peer/publickey','peer/endpoint','peer/allowedips'];
+const formatError='Нужен отдельный конфиг AmneziaWG/WireGuard с одной секцией Interface и одной Peer.';
+function normalizeConfig(text){
+  if(typeof text!=='string'||text.includes('\0')||new TextEncoder().encode(text).length>MAX_BYTES)throw Error('Файл пустой, слишком большой или не является текстовым .conf.');
+  const seen=new Set(), out=[];let section='';
+  for(const raw of text.replace(/^\ufeff/,'').split(/\n/)){
+    const line=raw.trim();
+    if(!line||/^[#;]/.test(line))continue;
+    if(line.startsWith('[')){
+      const lower=line.toLowerCase();
+      if(lower==='[interface]'&&section===''){section='interface';out.push('[Interface]');}
+      else if(lower==='[peer]'&&section==='interface'){section='peer';out.push('[Peer]');}
+      else throw Error(formatError);
+      continue;
+    }
+    const m=/^([^=]+)=(.*)$/.exec(line);if(!m||!section)throw Error(formatError);
+    const key=m[1].trim(),k=key.toLowerCase(),value=m[2].trim();
+    if(!(section==='interface'?interfaceKeys:peerKeys).has(k)||seen.has(section+'/'+k)||!value||/[\r\0$]/.test(value)||new TextEncoder().encode(value).length>16384)throw Error('Конфиг содержит неподдерживаемый, пустой или повторяющийся параметр.');
+    if(/vpn:\/\//i.test(value))throw Error('Ключ подписки vpn:// нельзя импортировать в Bridge.');
+    if(['privatekey','publickey','presharedkey'].includes(k)&&!/^[A-Za-z0-9+/]{43}=$/.test(value))throw Error('Неверный формат ключа WireGuard. Нужен сам файл .conf, а не ключ подписки.');
+    seen.add(section+'/'+k);out.push(key+' = '+value);
+  }
+  if(section!=='peer'||!required.every(k=>seen.has(k)))throw Error('Не хватает обязательных полей Interface / Peer, включая DNS.');
+  return out.join('\n')+'\n';
+}
+function encodeConfig(text){
+  const bytes=new TextEncoder().encode(normalizeConfig(text));
+  let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);
+  const encoded=btoa(binary);
+  if(encoded.length>MAX_ENCODED)throw Error('Конфигурация слишком большая для поля настроек YaJarvis.');
+  return encoded;
+}
+function createPassword(){
+ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+ let result='';while(result.length<24){const a=crypto.getRandomValues(new Uint8Array(32));const limit=256-256%alphabet.length;for(const x of a){if(x<limit)result+=alphabet[x%alphabet.length];if(result.length===24)break;}}
+ return result;
+}
+function validPassword(p){return typeof p==='string'&&/^[!-~]{16,128}$/.test(p);}
+function proxyUrl(password){
+ if(!validPassword(password))throw Error('Нужен пароль из 16–128 печатных ASCII-символов без пробелов.');
+ return 'socks5://jarvis:'+encodeURIComponent(password).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase())+'@127.0.0.1:25344';
+}
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id);let generation=0;
+ const status=(id,msg,error=false)=>{$(id).textContent=msg;$(id).classList.toggle('error',error);};
+ function setHidden(field,button,hide=true){$(field).type=hide?'password':'text';$(button).textContent=hide?'Показать':'Скрыть';$(button).setAttribute('aria-pressed',String(!hide));}
+ for(const [field,button] of [['configOutput','showConfig'],['password','showPassword'],['proxyOutput','showUrl']])$(button).onclick=()=>setHidden(field,button,$(field).type!=='password');
+ function refreshPassword(){
+  const p=$('password').value,ok=validPassword(p);
+  $('copyPassword').disabled=!ok;$('copyUrl').disabled=!ok;$('showUrl').disabled=!ok;
+  $('proxyOutput').value=ok?proxyUrl(p):'';
+  status('passwordStatus',ok?'Пароль готов. Сохрани одинаковое значение в Bridge и VPN.':p?'Пароль должен содержать 16–128 печатных ASCII-символов без пробелов.':'Импортируй конфиг или задай пароль.',Boolean(p&&!ok));
+ }
+ function generate(){try{$('password').value=createPassword();setHidden('password','showPassword');setHidden('proxyOutput','showUrl');refreshPassword();return true;}catch{status('passwordStatus','Браузер не предоставил безопасный генератор случайных чисел.',true);return false;}}
+ $('password').addEventListener('input',refreshPassword);
+ $('generate').onclick=generate;
+ function resetConfig(){
+  $('configOutput').value='';$('copyConfig').disabled=true;$('showConfig').disabled=true;setHidden('configOutput','showConfig');
+ }
+ function prepare(text){
+  resetConfig();$('configOutput').value=encodeConfig(text);$('copyConfig').disabled=false;$('showConfig').disabled=false;
+  if(!$('password').value)generate();else refreshPassword();
+  status('fileStatus','Конфиг подготовлен. Комментарии удалены, а ключи остались в локальной вкладке.');
+ }
+ $('file').addEventListener('change',async()=>{
+  const ticket=++generation;resetConfig();
+  try{const f=$('file').files[0];if(!f){status('fileStatus','Файл пока не выбран.');return;}if(!/\.conf$/i.test(f.name))throw Error('Выбери файл с расширением .conf.');if(f.size>MAX_BYTES)throw Error('Файл слишком большой.');
+   const content=await f.text();if(ticket!==generation)return;prepare(content);$('pasteConfig').value='';$('pasteDetails').open=false;
+  }catch(e){if(ticket===generation)status('fileStatus',e.message,true);}
+ });
+ $('importText').onclick=()=>{
+  ++generation;$('file').value='';try{prepare($('pasteConfig').value);$('pasteConfig').value='';$('pasteDetails').open=false;}catch(e){status('fileStatus',e.message,true);}
+ };
+ async function copy(text,msg,field,button){
+  if(!text)return;
+  try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(text);}
+  catch{let ok=false;const e=document.createElement('textarea');e.value=text;e.style.position='fixed';e.style.opacity='0';document.body.appendChild(e);try{e.select();ok=document.execCommand('copy');}catch{}finally{e.value='';e.remove();}
+    if(!ok){if(field&&button){setHidden(field,button,false);$(field).focus();$(field).select();}status('copyStatus',field ? 'Автокопирование недоступно. Поле выделено: нажми Ctrl+C вручную.' : 'Страница очищена, но буфер обмена нужно очистить вручную.',true);return;}
+  }
+  status('copyStatus',msg);
+ }
+ $('copyConfig').onclick=()=>copy($('configOutput').value,'Конфигурация скопирована. Вставь её в Bridge.','configOutput','showConfig');
+ $('copyPassword').onclick=()=>copy($('password').value,'Пароль скопирован. Вставь его в Bridge.','password','showPassword');
+ $('copyUrl').onclick=()=>copy($('proxyOutput').value,'Ссылка скопирована. Вставь её в официальный VPN.','proxyOutput','showUrl');
+ function clearPage(){++generation;resetConfig();$('file').value='';$('pasteConfig').value='';$('password').value='';setHidden('password','showPassword');setHidden('proxyOutput','showUrl');refreshPassword();status('fileStatus','Файл пока не выбран.');}
+ $('clear').onclick=async()=>{clearPage();await copy(' ','Страница очищена, текущее содержимое буфера заменено. Историю буфера при необходимости очисти вручную.');};
+ window.addEventListener('pagehide',clearPage);
+}
+</script></body></html>
+
