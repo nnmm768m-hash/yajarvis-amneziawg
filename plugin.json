@@ -1,0 +1,56 @@
+{
+  "id": "nnmm-amneziawg",
+  "name": "AmneziaWG Bridge",
+  "version": "0.1.1",
+  "api": 1,
+  "kind": "rust",
+  "arch": "arm64",
+  "main": "amnezia-bridge",
+  "min_core": "0.11.5",
+  "author": "nnmm768m-hash",
+  "description": "Локальный AmneziaWG 3.1/WireGuard → SOCKS5 с авторизацией. Подготовьте .conf в офлайн-мастере import-config.html из релиза и вставьте готовые значения. Без системных маршрутов.",
+  "provides": [
+    "commands"
+  ],
+  "permissions": [
+    "commands"
+  ],
+  "settings": [
+    {
+      "key": "enabled",
+      "label": "Включить локальный VPN-мост",
+      "type": "bool",
+      "default": false,
+      "section": "Подключение"
+    },
+    {
+      "key": "config_b64",
+      "label": "Конфигурация (вставить из мастера)",
+      "type": "password",
+      "default": "",
+      "hint": "В import-config.html выберите .conf и нажмите «Копировать конфигурацию». Не вводите ключ подписки vpn://.",
+      "section": "Подключение"
+    },
+    {
+      "key": "proxy_password",
+      "label": "Пароль прокси (из мастера)",
+      "type": "password",
+      "default": "",
+      "hint": "Отдельный пароль 16–128 символов. Мастер создаёт его и готовую SOCKS5-ссылку. Не пароль подписки.",
+      "section": "Подключение"
+    }
+  ],
+  "actions": [
+    {
+      "id": "setup-help",
+      "label": "Как импортировать файл .conf"
+    },
+    {
+      "id": "status",
+      "label": "Проверить статус локального прокси"
+    }
+  ],
+  "category": "system",
+  "icon": "shield",
+  "homepage": "https://github.com/nnmm768m-hash/yajarvis-amneziawg"
+}
