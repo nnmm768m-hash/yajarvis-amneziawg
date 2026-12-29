@@ -103,3 +103,10 @@ Bridge подключает колонку к отдельному конфиг�
 
 Исходники v0.1.1 — **GPL-3.0-or-later**. Сохранены условия MIT для уже выпущенного v0.1.0 (LICENSE-0.1.0-MIT). Upstream awg-wireproxy (ISC) и AmneziaWG Go (MIT), остальные зависимости и их лицензии — в THIRD_PARTY.md, THIRD_PARTY_LICENSES.txt и GO-LICENSE. Исходники, инструкции сборки и архив соответствующих исходников зависимостей распространяются вместе с бинарным релизом. См. LICENSE.
 
+## Станции на Android
+
+Для Яндекс Станции 1 на Android нужен отдельный пакет `jarvis-plugin-android-arm64.zip`: программа для Linux-станций на Android не подходит. Пакет собирается из готового `jarvis-plugin-arm64.zip`, нужен Android NDK r25 или новее:
+
+```sh
+sh scripts/android.sh путь/к/jarvis-plugin-arm64.zip
+```
